@@ -40,6 +40,43 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Documents de santé : clic sur une miniature ou sur « Voir le document » = affichage en grand (sans JS, le lien ouvre l'image).
+  const docLinks = document.querySelectorAll("a.doc-thumb, a.doc-link");
+  if (docLinks.length) {
+    const box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.hidden = true;
+    box.innerHTML = '<button type="button" class="lightbox-close" aria-label="Fermer">&times;</button><img alt=""><p class="lightbox-caption"></p>';
+    document.body.appendChild(box);
+    const boxImg = box.querySelector("img");
+    const boxCaption = box.querySelector(".lightbox-caption");
+    const closeBox = () => {
+      box.hidden = true;
+      boxImg.removeAttribute("src");
+      document.body.classList.remove("lightbox-open");
+    };
+    docLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        const title = link.getAttribute("data-doc-title") || "";
+        boxImg.setAttribute("src", link.getAttribute("href"));
+        boxImg.setAttribute("alt", title);
+        boxCaption.textContent = title;
+        box.hidden = false;
+        document.body.classList.add("lightbox-open");
+        box.querySelector(".lightbox-close").focus();
+      });
+    });
+    box.addEventListener("click", (event) => {
+      if (event.target !== boxImg) closeBox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !box.hidden) closeBox();
+    });
+  }
+
   document.querySelectorAll(".faq-toggle").forEach((btn) => {
     btn.addEventListener("click", () => {
       const card = btn.closest(".faq-card");

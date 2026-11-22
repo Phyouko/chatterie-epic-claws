@@ -358,6 +358,22 @@ function renderFullFiche(chaton, parentIndex, allChatons) {
     </section>
   ` : "";
 
+  const adultSection = chaton.adulte_photo ? `
+    <section class="section section-alt adult-preview">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Aperçu</span>
+          <h2>À quoi ressemblera ${escapeHtml(nom)} adulte ?</h2>
+        </div>
+        <figure class="adult-figure">
+          <img src="${escapeHtml(chaton.adulte_photo)}" alt="${escapeHtml(chaton.adulte_legende || "Chat Maine Coon adulte")}" loading="lazy">
+          ${chaton.adulte_legende ? `<figcaption>${escapeHtml(chaton.adulte_legende)}</figcaption>` : ""}
+        </figure>
+        <p class="adult-note">Photo donnée à titre indicatif : la taille, la robe et le caractère évoluent avec l'âge, et chaque chat grandit à son rythme.</p>
+      </div>
+    </section>
+  ` : "";
+
   const siblings = findSiblings(chaton, allChatons);
   const siblingsSection = siblings.length > 0 ? `
     <section class="section section-alt">
@@ -419,7 +435,7 @@ function renderFullFiche(chaton, parentIndex, allChatons) {
     </section>
   `;
 
-  return hero + parentsSection + siblingsSection + process + finalCta;
+  return hero + parentsSection + adultSection + siblingsSection + process + finalCta;
 }
 
 function escapeHtml(str) {

@@ -1200,3 +1200,27 @@ ul { padding: 0; margin: 0; list-style: none; }
   line-height: 1;
   color: var(--gold-600);
 }
+
+/* ---------- Aperçu adulte (fiche chaton) ---------- */
+.adult-preview .adult-figure { margin: 0 auto; max-width: 560px; text-align: center; }
+.adult-preview .adult-figure img { width: 100%; height: auto; border-radius: 18px; border: 2px solid var(--gold-500); box-shadow: 0 10px 28px rgba(60,38,20,0.18); display: block; }
+.adult-preview figcaption { margin-top: 0.8rem; font-family: var(--font-display, inherit); font-size: 1.1rem; color: var(--brown-800); font-style: italic; }
+.adult-note { max-width: 560px; margin: 1rem auto 0; text-align: center; font-size: 0.9rem; opacity: 0.8; }
+
+/* ---------- Documents de santé (fiche parent) ---------- */
+.doc-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-left: 0.6rem; font-size: 0.88rem; color: var(--gold-700, #8a6420); text-decoration: underline; white-space: nowrap; }
+.doc-heading { margin: 2rem 0 1rem; font-size: 1.15rem; }
+.doc-heading small { font-weight: 400; opacity: 0.7; font-size: 0.8em; }
+.doc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+.doc-thumb { display: flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: inherit; background: #fff; border: 1px solid rgba(199,154,61,0.5); border-radius: 12px; padding: 0.5rem; transition: transform .2s, box-shadow .2s; }
+.doc-thumb:hover, .doc-thumb:focus-visible { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(60,38,20,0.18); }
+.doc-thumb img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 8px; background: #f4ecdc; }
+.doc-thumb span { font-size: 0.82rem; line-height: 1.3; text-align: center; }
+
+/* ---------- Visionneuse plein écran ---------- */
+.lightbox { position: fixed; inset: 0; z-index: 10000; background: rgba(20,12,6,0.92); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1rem 1.5rem; gap: 0.8rem; cursor: zoom-out; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 82vh; object-fit: contain; border-radius: 6px; background: #fff; cursor: default; }
+.lightbox-caption { color: #f4ecdc; margin: 0; text-align: center; font-size: 0.95rem; }
+.lightbox-close { position: absolute; top: 0.6rem; right: 1rem; background: none; border: 0; color: #f4ecdc; font-size: 2.4rem; line-height: 1; cursor: pointer; }
+body.lightbox-open { overflow: hidden; }

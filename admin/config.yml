@@ -50,6 +50,18 @@ collections:
                 required: false
                 field: {label: "Photo", name: "image", widget: "image"}
                 hint: "Optionnel : ajoutées sous la photo principale, cliquables pour les afficher en grand."
+              - label: "Aperçu adulte : photo d'un chat adulte"
+                name: "adulte_photo"
+                widget: "image"
+                required: false
+                media_folder: "/images/chats"
+                public_folder: "/images/chats"
+                hint: "Optionnel : photo d'un chat adulte (son père, sa mère, un chat de la lignée…) pour que les familles visualisent le futur gabarit. Un bloc « À quoi ressemblera-t-il adulte ? » apparaît sur sa fiche."
+              - label: "Aperçu adulte : légende"
+                name: "adulte_legende"
+                widget: "string"
+                required: false
+                hint: "ex : Yoda, son père, à 3 ans — ou — Sa mère Arya, adulte"
               - label: "Accroche (affichée sous la photo sur sa fiche)"
                 name: "tagline"
                 widget: "string"
@@ -143,6 +155,16 @@ collections:
                 fields:
                   - {label: "Test", name: "test", widget: "string", hint: "ex : HCM (test ADN), SMA, PKDef, échographie cardiaque"}
                   - {label: "Résultat", name: "resultat", widget: "string", hint: "ex : N/N (négatif) — ou — Normale, mars 2026"}
+                  - {label: "Document justificatif (photo)", name: "document", widget: "image", required: false, media_folder: "/images/sante", public_folder: "/images/sante", hint: "Optionnel : photo ou capture du certificat (Genindex, échographie…). Elle s'affichera en miniature cliquable à côté du test."}
+              - label: "Autres documents de santé (photos)"
+                name: "documents_sante"
+                widget: "list"
+                required: false
+                summary: "{{titre}}"
+                hint: "Optionnel : une photo par document (certificat Genindex, compte rendu d'échographie, carnet…). Affichés en miniatures cliquables dans la section Santé de sa fiche."
+                fields:
+                  - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef) — mars 2026"}
+                  - {label: "Photo du document", name: "image", widget: "image", media_folder: "/images/sante", public_folder: "/images/sante"}
               - label: "Numéro d'identification (puce)"
                 name: "identification"
                 widget: "string"
@@ -257,6 +279,16 @@ collections:
                 fields:
                   - {label: "Test", name: "test", widget: "string", hint: "ex : HCM (test ADN), SMA, PKDef, échographie cardiaque"}
                   - {label: "Résultat", name: "resultat", widget: "string", hint: "ex : N/N (négatif) — ou — Normale, mars 2026"}
+                  - {label: "Document justificatif (photo)", name: "document", widget: "image", required: false, media_folder: "/images/sante", public_folder: "/images/sante", hint: "Optionnel : photo ou capture du certificat (Genindex, échographie…). Elle s'affichera en miniature cliquable à côté du test."}
+              - label: "Autres documents de santé (photos)"
+                name: "documents_sante"
+                widget: "list"
+                required: false
+                summary: "{{titre}}"
+                hint: "Optionnel : une photo par document (certificat Genindex, compte rendu d'échographie, carnet…). Affichés en miniatures cliquables dans la section Santé de sa fiche."
+                fields:
+                  - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef) — mars 2026"}
+                  - {label: "Photo du document", name: "image", widget: "image", media_folder: "/images/sante", public_folder: "/images/sante"}
               - label: "Afficher sur la page Reproducteurs"
                 name: "visible"
                 widget: "boolean"

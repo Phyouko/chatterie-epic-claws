@@ -226,16 +226,29 @@ def optimize_extras(item, optimize):
         ]
 
 
+def optimize_documents(cat, optimize):
+    """Documents de santé : taille généreuse pour rester lisibles une fois agrandis."""
+    for test in cat.get("tests_sante") or []:
+        if isinstance(test, dict) and test.get("document"):
+            test["document"] = optimize(test["document"], 1800)
+    for doc in cat.get("documents_sante") or []:
+        if isinstance(doc, dict) and doc.get("image"):
+            doc["image"] = optimize(doc["image"], 1800)
+
+
 def optimize_data(data, optimize):
     for chaton in data["chatons"].get("chatons", []):
         if chaton.get("photo"):
             chaton["photo"] = optimize(chaton["photo"])
+        if chaton.get("adulte_photo"):
+            chaton["adulte_photo"] = optimize(chaton["adulte_photo"])
         optimize_extras(chaton, optimize)
     for key in ("reproductrices", "reproducteurs"):
         for cat in data[key].get(key, []):
             if cat.get("photo"):
                 cat["photo"] = optimize(cat["photo"])
             optimize_extras(cat, optimize)
+            optimize_documents(cat, optimize)
     for article in data["articles"].get("articles", []):
         if article.get("image"):
             article["image"] = optimize(article["image"], 1600)
@@ -663,15 +676,33 @@ def build_parent_pages(data, md, waitlist):
                 )
 
             tests = [t for t in (cat.get("tests_sante") or []) if isinstance(t, dict) and text_of(t.get("test"))]
-            if tests:
+            docs = [d for d in (cat.get("documents_sante") or []) if isinstance(d, dict) and text_of(d.get("image"))]
+            if tests or docs:
                 rows = "".join(
-                    '<div><dt>%s</dt><dd>%s</dd></div>' % (esc(text_of(t["test"])), esc(text_of(t.get("resultat")) or "—"))
+                    '<div><dt>%s</dt><dd>%s%s</dd></div>' % (
+                        esc(text_of(t["test"])), esc(text_of(t.get("resultat")) or "—"),
+                        (' <a class="doc-link" href="%s" data-doc-title="%s"><i class="fa-solid fa-file-circle-check"></i> Voir le document</a>'
+                         % (esc(text_of(t["document"])), esc(text_of(t["test"])))) if text_of(t.get("document")) else "",
+                    )
                     for t in tests
                 )
+                list_html = '<dl class="health-list">%s</dl>' % rows if rows else ""
+                docs_html = ""
+                if docs:
+                    docs_html = (
+                        '<h3 class="doc-heading">Documents justificatifs <small>(cliquer pour agrandir)</small></h3>'
+                        '<div class="doc-grid">%s</div>' % "".join(
+                            '<a class="doc-thumb" href="%s" data-doc-title="%s"><img src="%s" alt="%s" loading="lazy">'
+                            '<span>%s</span></a>' % (
+                                esc(text_of(d["image"])), esc(text_of(d.get("titre")) or "Document de santé"),
+                                esc(text_of(d["image"])), esc("%s — %s" % (nom, text_of(d.get("titre")) or "document de santé")),
+                                esc(text_of(d.get("titre")) or "Document de santé"))
+                            for d in docs)
+                    )
                 sections.append(
                     '<section class="section section-alt"><div class="container" style="max-width:820px">'
                     '<div class="section-head"><span class="kicker">Santé</span><h2>Tests de santé %s</h2></div>'
-                    '<dl class="health-list">%s</dl></div></section>' % (esc(de_nom(nom)), rows)
+                    '%s%s</div></section>' % (esc(de_nom(nom)), list_html, docs_html)
                 )
 
             portee = text_of(waitlist.get("prochaine_portee"))
@@ -837,6 +868,24 @@ def legal_line(chaton, parents, settings):
     return '<p class="legal-line"><strong>Informations légales :</strong> %s</p>' % " · ".join(items)
 
 
+def adult_preview(chaton):
+    """Bloc « À quoi ressemblera-t-il adulte ? » (photo ajoutée à la main dans l'admin)."""
+    photo = text_of(chaton.get("adulte_photo"))
+    if not photo:
+        return ""
+    nom = chaton.get("nom") or ""
+    legende = text_of(chaton.get("adulte_legende"))
+    return (
+        '<section class="section section-alt adult-preview"><div class="container">'
+        '<div class="section-head"><span class="kicker">Aperçu</span><h2>À quoi ressemblera %s adulte ?</h2></div>'
+        '<figure class="adult-figure"><img src="%s" alt="%s" loading="lazy">%s</figure>'
+        '<p class="adult-note">Photo donnée à titre indicatif : la taille, la robe et le caractère évoluent avec l\'âge, '
+        'et chaque chat grandit à son rythme.</p></div></section>' % (
+            esc(nom), esc(photo), esc(legende or "Chat Maine Coon adulte"),
+            "<figcaption>%s</figcaption>" % esc(legende) if legende else "")
+    )
+
+
 def render_kitten_fiche(chaton, parents, all_kittens, settings):
     nom = chaton.get("nom") or ""
     female = chaton.get("sexe") == "Femelle"
@@ -919,6 +968,8 @@ def render_kitten_fiche(chaton, parents, all_kittens, settings):
             '<section class="section section-light"><div class="container"><div class="section-head">'
             '<span class="kicker">Origines</span><h2>Ses parents</h2></div><div class="grid grid-2">%s</div></div></section>' % slots
         )
+
+    sections.append(adult_preview(chaton))
 
     siblings = [
         c for c in all_kittens
