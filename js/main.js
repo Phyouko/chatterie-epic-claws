@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Documents de santé : clic sur une miniature ou sur « Voir le document » = affichage en grand (sans JS, le lien ouvre l'image).
-  const docLinks = document.querySelectorAll("a.doc-thumb, a.doc-link");
+  const docLinks = document.querySelectorAll("a.doc-view[data-doc-title], a.doc-link[data-doc-title]");
   if (docLinks.length) {
     const box = document.createElement("div");
     box.className = "lightbox";
@@ -59,6 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     docLinks.forEach((link) => {
       link.addEventListener("click", (event) => {
+        // Les PDF s'ouvrent dans un nouvel onglet (comportement normal du lien) ; seules les images passent par la visionneuse.
+        if (!/\.(jpe?g|png|webp|gif|avif)(\?|$)/i.test(link.getAttribute("href") || "")) return;
         event.preventDefault();
         const title = link.getAttribute("data-doc-title") || "";
         boxImg.setAttribute("src", link.getAttribute("href"));

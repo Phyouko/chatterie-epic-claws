@@ -155,16 +155,18 @@ collections:
                 fields:
                   - {label: "Test", name: "test", widget: "string", hint: "ex : HCM (test ADN), SMA, PKDef, échographie cardiaque"}
                   - {label: "Résultat", name: "resultat", widget: "string", hint: "ex : N/N (négatif) — ou — Normale, mars 2026"}
-                  - {label: "Document justificatif (photo)", name: "document", widget: "image", required: false, media_folder: "/images/sante", public_folder: "/images/sante", hint: "Optionnel : photo ou capture du certificat (Genindex, échographie…). Elle s'affichera en miniature cliquable à côté du test."}
+                  - {label: "Document justificatif (photo ou PDF)", name: "document", widget: "file", required: false, media_folder: "/documents/sante", public_folder: "/documents/sante", hint: "Optionnel : photo ou capture du certificat (Genindex, échographie…). Elle s'affichera en miniature cliquable à côté du test."}
               - label: "Autres documents de santé (photos)"
                 name: "documents_sante"
                 widget: "list"
                 required: false
                 summary: "{{titre}}"
-                hint: "Optionnel : une photo par document (certificat Genindex, compte rendu d'échographie, carnet…). Affichés en miniatures cliquables dans la section Santé de sa fiche."
+                hint: "Un document par ligne (PDF ou photo). Chaque document est affiché sur sa fiche dans le même format, avec les boutons Voir et Télécharger."
                 fields:
-                  - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef) — mars 2026"}
-                  - {label: "Photo du document", name: "image", widget: "image", media_folder: "/images/sante", public_folder: "/images/sante"}
+                  - {label: "Type de document", name: "type", widget: "select", options: ["Test génétique (ADN)", "Échographie cardiaque", "Radiographie des hanches", "Pedigree", "Autre"], default: "Test génétique (ADN)"}
+                  - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef)"}
+                  - {label: "Date", name: "date", widget: "string", required: false, hint: "ex : mars 2026"}
+                  - {label: "Fichier (PDF ou photo)", name: "fichier", widget: "file", media_folder: "/documents/sante", public_folder: "/documents/sante"}
               - label: "Numéro d'identification (puce)"
                 name: "identification"
                 widget: "string"
@@ -279,16 +281,18 @@ collections:
                 fields:
                   - {label: "Test", name: "test", widget: "string", hint: "ex : HCM (test ADN), SMA, PKDef, échographie cardiaque"}
                   - {label: "Résultat", name: "resultat", widget: "string", hint: "ex : N/N (négatif) — ou — Normale, mars 2026"}
-                  - {label: "Document justificatif (photo)", name: "document", widget: "image", required: false, media_folder: "/images/sante", public_folder: "/images/sante", hint: "Optionnel : photo ou capture du certificat (Genindex, échographie…). Elle s'affichera en miniature cliquable à côté du test."}
+                  - {label: "Document justificatif (photo ou PDF)", name: "document", widget: "file", required: false, media_folder: "/documents/sante", public_folder: "/documents/sante", hint: "Optionnel : photo ou capture du certificat (Genindex, échographie…). Elle s'affichera en miniature cliquable à côté du test."}
               - label: "Autres documents de santé (photos)"
                 name: "documents_sante"
                 widget: "list"
                 required: false
                 summary: "{{titre}}"
-                hint: "Optionnel : une photo par document (certificat Genindex, compte rendu d'échographie, carnet…). Affichés en miniatures cliquables dans la section Santé de sa fiche."
+                hint: "Un document par ligne (PDF ou photo). Chaque document est affiché sur sa fiche dans le même format, avec les boutons Voir et Télécharger."
                 fields:
-                  - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef) — mars 2026"}
-                  - {label: "Photo du document", name: "image", widget: "image", media_folder: "/images/sante", public_folder: "/images/sante"}
+                  - {label: "Type de document", name: "type", widget: "select", options: ["Test génétique (ADN)", "Échographie cardiaque", "Radiographie des hanches", "Pedigree", "Autre"], default: "Test génétique (ADN)"}
+                  - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef)"}
+                  - {label: "Date", name: "date", widget: "string", required: false, hint: "ex : mars 2026"}
+                  - {label: "Fichier (PDF ou photo)", name: "fichier", widget: "file", media_folder: "/documents/sante", public_folder: "/documents/sante"}
               - label: "Afficher sur la page Reproducteurs"
                 name: "visible"
                 widget: "boolean"

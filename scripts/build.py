@@ -232,8 +232,10 @@ def optimize_documents(cat, optimize):
         if isinstance(test, dict) and test.get("document"):
             test["document"] = optimize(test["document"], 1800)
     for doc in cat.get("documents_sante") or []:
-        if isinstance(doc, dict) and doc.get("image"):
-            doc["image"] = optimize(doc["image"], 1800)
+        if isinstance(doc, dict):
+            for key in ("fichier", "image"):  # "image" = ancien nom du champ
+                if doc.get(key):
+                    doc[key] = optimize(doc[key], 1800)
 
 
 def optimize_data(data, optimize):
@@ -676,13 +678,15 @@ def build_parent_pages(data, md, waitlist):
                 )
 
             tests = [t for t in (cat.get("tests_sante") or []) if isinstance(t, dict) and text_of(t.get("test"))]
-            docs = [d for d in (cat.get("documents_sante") or []) if isinstance(d, dict) and text_of(d.get("image"))]
+            docs = [d for d in (cat.get("documents_sante") or []) if isinstance(d, dict) and doc_file(d)]
             if tests or docs:
                 rows = "".join(
                     '<div><dt>%s</dt><dd>%s%s</dd></div>' % (
                         esc(text_of(t["test"])), esc(text_of(t.get("resultat")) or "—"),
-                        (' <a class="doc-link" href="%s" data-doc-title="%s"><i class="fa-solid fa-file-circle-check"></i> Voir le document</a>'
-                         % (esc(text_of(t["document"])), esc(text_of(t["test"])))) if text_of(t.get("document")) else "",
+                        (' <a class="doc-link" href="%s" data-doc-title="%s"%s><i class="fa-solid fa-file-circle-check"></i> Voir le document</a>'
+                         % (esc(text_of(t["document"])), esc(text_of(t["test"])),
+                            "" if is_image_file(text_of(t["document"])) else ' target="_blank" rel="noopener"'))
+                        if text_of(t.get("document")) else "",
                     )
                     for t in tests
                 )
@@ -690,14 +694,8 @@ def build_parent_pages(data, md, waitlist):
                 docs_html = ""
                 if docs:
                     docs_html = (
-                        '<h3 class="doc-heading">Documents justificatifs <small>(cliquer pour agrandir)</small></h3>'
-                        '<div class="doc-grid">%s</div>' % "".join(
-                            '<a class="doc-thumb" href="%s" data-doc-title="%s"><img src="%s" alt="%s" loading="lazy">'
-                            '<span>%s</span></a>' % (
-                                esc(text_of(d["image"])), esc(text_of(d.get("titre")) or "Document de santé"),
-                                esc(text_of(d["image"])), esc("%s — %s" % (nom, text_of(d.get("titre")) or "document de santé")),
-                                esc(text_of(d.get("titre")) or "Document de santé"))
-                            for d in docs)
+                        '<h3 class="doc-heading">Documents justificatifs</h3>'
+                        '<div class="doc-list">%s</div>' % "".join(render_doc_card(d, nom) for d in docs)
                     )
                 sections.append(
                     '<section class="section section-alt"><div class="container" style="max-width:820px">'
@@ -816,6 +814,42 @@ def family_quote(chaton):
 
 def wa_link(nom):
     return "https://wa.me/%s?text=%s" % (WHATSAPP, quote("Bonjour, je suis intéressé(e) par %s 🐾" % nom, safe=""))
+
+
+DOC_TYPES = {
+    "test génétique": "fa-dna",
+    "échographie cardiaque": "fa-heart-pulse",
+    "radiographie des hanches": "fa-bone",
+    "pedigree": "fa-scroll",
+}
+
+
+def doc_file(doc):
+    return text_of(doc.get("fichier")) or text_of(doc.get("image"))
+
+
+def is_image_file(path):
+    return path.lower().split("?")[0].endswith((".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"))
+
+
+def render_doc_card(doc, nom):
+    """Carte de document de santé : toujours le même format (icône, type, titre, date, Voir + Télécharger)."""
+    path = doc_file(doc)
+    dtype = text_of(doc.get("type")) or "Document de santé"
+    icon = DOC_TYPES.get(dtype.lower().split(" (")[0], "fa-file-medical")
+    titre = text_of(doc.get("titre")) or dtype
+    date = text_of(doc.get("date"))
+    ext = path.lower().split("?")[0].rsplit(".", 1)[-1] if "." in path else "pdf"
+    filename = "%s-%s.%s" % (slugify(nom), slugify(titre), ext)
+    view_attrs = 'data-doc-title="%s"' % esc(titre) if is_image_file(path) else 'target="_blank" rel="noopener"'
+    return (
+        '<article class="doc-card"><span class="doc-icon"><i class="fa-solid %s"></i></span>'
+        '<div class="doc-info"><span class="doc-type">%s</span><strong>%s</strong>%s</div>'
+        '<div class="doc-actions"><a class="doc-view" href="%s" %s><i class="fa-regular fa-eye"></i> Voir</a>'
+        '<a class="doc-dl" href="%s" download="%s"><i class="fa-solid fa-download"></i> Télécharger</a></div></article>'
+        % (icon, esc(dtype), esc(titre), "<small>%s</small>" % esc(date) if date else "",
+           esc(path), view_attrs, esc(path), esc(filename))
+    )
 
 
 def render_parent_slot(label, nom, match):
