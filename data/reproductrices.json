@@ -10,7 +10,55 @@
       "photo": "images/chats/isolde.jpg",
       "date_naissance": "10 mars 2024",
       "caractere": "Toujours là pour veiller sur les siens.",
-      "couleur": "Black Tortie Smoke"
+      "couleur": "Black Tortie Smoke",
+      "tests_sante": [
+        {
+          "test": "HCM (test ADN)",
+          "resultat": "Normal (+/+)",
+          "document": "/documents/sante/isolde-resultats-genindexe.pdf#page=2"
+        },
+        {
+          "test": "SMA (test ADN)",
+          "resultat": "Normal (+/+)",
+          "document": "/documents/sante/isolde-resultats-genindexe.pdf#page=3"
+        },
+        {
+          "test": "PKDef (test ADN)",
+          "resultat": "Normal (+/+)",
+          "document": "/documents/sante/isolde-resultats-genindexe.pdf#page=1"
+        },
+        {
+          "test": "Groupe sanguin (ADN)",
+          "resultat": "nonb/nonb (groupe A ou AB)",
+          "document": "/documents/sante/isolde-resultats-genindexe.pdf#page=4"
+        }
+      ],
+      "documents_sante": [
+        {
+          "type": "Test génétique (ADN)",
+          "titre": "Résultats Genindexe : HCM, SMA, PKDef, groupe sanguin",
+          "date": "avril 2025",
+          "fichier": "/documents/sante/isolde-resultats-genindexe.pdf"
+        },
+        {
+          "type": "Pedigree",
+          "titre": "Pedigree BRKV / WCF",
+          "fichier": "/documents/sante/isolde-pedigree-brkv.pdf"
+        },
+        {
+          "type": "Certificat vétérinaire",
+          "titre": "Certificat de bonne santé",
+          "date": "16 mai 2024",
+          "fichier": "/documents/sante/isolde-certificat-bonne-sante.pdf"
+        },
+        {
+          "type": "Carnet de santé",
+          "titre": "Consultation pédiatrique à 2 mois : vaccin et examen clinique",
+          "date": "16 mai 2024",
+          "fichier": "/documents/sante/isolde-carnet-sante-2-mois.pdf"
+        }
+      ],
+      "identification": "250 269 611 119 280"
     },
     {
       "lignee": "Européenne",

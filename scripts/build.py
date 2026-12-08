@@ -821,6 +821,9 @@ DOC_TYPES = {
     "échographie cardiaque": "fa-heart-pulse",
     "radiographie des hanches": "fa-bone",
     "pedigree": "fa-scroll",
+    "certificat vétérinaire": "fa-file-circle-check",
+    "carnet de santé": "fa-notes-medical",
+    "résultat d'exposition": "fa-trophy",
 }
 
 

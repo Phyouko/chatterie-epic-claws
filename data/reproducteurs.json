@@ -10,9 +10,57 @@
       "visible": true,
       "photo": "images/chats/aiko.jpg",
       "titre": "Résultats d'exposition : Excellent",
-      "date_naissance": "9 avril 2025",
+      "date_naissance": "9 mai 2025",
       "caractere": "Un caractère doux, équilibré et très affectueux.",
-      "couleur": "Bleu"
+      "couleur": "Bleu",
+      "tests_sante": [
+        {
+          "test": "HCM (test ADN)",
+          "resultat": "Normal (+/+)",
+          "document": "/documents/sante/aiko-resultats-genindexe.pdf#page=2"
+        },
+        {
+          "test": "SMA (test ADN)",
+          "resultat": "Normal (+/+)",
+          "document": "/documents/sante/aiko-resultats-genindexe.pdf#page=3"
+        },
+        {
+          "test": "PKDef (test ADN)",
+          "resultat": "Normal (+/+)",
+          "document": "/documents/sante/aiko-resultats-genindexe.pdf#page=1"
+        },
+        {
+          "test": "Groupe sanguin (ADN)",
+          "resultat": "nonb/b (groupe A ou AB)",
+          "document": "/documents/sante/aiko-resultats-genindexe.pdf#page=4"
+        }
+      ],
+      "documents_sante": [
+        {
+          "type": "Test génétique (ADN)",
+          "titre": "Résultats Genindexe : HCM, SMA, PKDef, groupe sanguin",
+          "date": "décembre 2025",
+          "fichier": "/documents/sante/aiko-resultats-genindexe.pdf"
+        },
+        {
+          "type": "Pedigree",
+          "titre": "Pedigree LOOF",
+          "date": "édité le 24 octobre 2025",
+          "fichier": "/documents/sante/aiko-pedigree-loof.pdf"
+        },
+        {
+          "type": "Résultat d'exposition",
+          "titre": "Exposition de Revel : Excellent 1, Best Variété, nominé Best in Show",
+          "date": "10 janvier 2026",
+          "fichier": "/documents/sante/aiko-exposition-revel-2026-01-10.pdf"
+        },
+        {
+          "type": "Résultat d'exposition",
+          "titre": "Exposition de Revel : Excellent 1, Best Variété, nominé Best in Show",
+          "date": "11 janvier 2026",
+          "fichier": "/documents/sante/aiko-exposition-revel-2026-01-11.pdf"
+        }
+      ]
     },
     {
       "visible": false,

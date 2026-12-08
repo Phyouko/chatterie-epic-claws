@@ -163,7 +163,7 @@ collections:
                 summary: "{{titre}}"
                 hint: "Un document par ligne (PDF ou photo). Chaque document est affiché sur sa fiche dans le même format, avec les boutons Voir et Télécharger."
                 fields:
-                  - {label: "Type de document", name: "type", widget: "select", options: ["Test génétique (ADN)", "Échographie cardiaque", "Radiographie des hanches", "Pedigree", "Autre"], default: "Test génétique (ADN)"}
+                  - {label: "Type de document", name: "type", widget: "select", options: ["Test génétique (ADN)", "Échographie cardiaque", "Radiographie des hanches", "Pedigree", "Certificat vétérinaire", "Carnet de santé", "Résultat d'exposition", "Autre"], default: "Test génétique (ADN)"}
                   - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef)"}
                   - {label: "Date", name: "date", widget: "string", required: false, hint: "ex : mars 2026"}
                   - {label: "Fichier (PDF ou photo)", name: "fichier", widget: "file", media_folder: "/documents/sante", public_folder: "/documents/sante"}
@@ -289,7 +289,7 @@ collections:
                 summary: "{{titre}}"
                 hint: "Un document par ligne (PDF ou photo). Chaque document est affiché sur sa fiche dans le même format, avec les boutons Voir et Télécharger."
                 fields:
-                  - {label: "Type de document", name: "type", widget: "select", options: ["Test génétique (ADN)", "Échographie cardiaque", "Radiographie des hanches", "Pedigree", "Autre"], default: "Test génétique (ADN)"}
+                  - {label: "Type de document", name: "type", widget: "select", options: ["Test génétique (ADN)", "Échographie cardiaque", "Radiographie des hanches", "Pedigree", "Certificat vétérinaire", "Carnet de santé", "Résultat d'exposition", "Autre"], default: "Test génétique (ADN)"}
                   - {label: "Titre", name: "titre", widget: "string", hint: "ex : Résultats Genindex (HCM, SMA, PKDef)"}
                   - {label: "Date", name: "date", widget: "string", required: false, hint: "ex : mars 2026"}
                   - {label: "Fichier (PDF ou photo)", name: "fichier", widget: "file", media_folder: "/documents/sante", public_folder: "/documents/sante"}
